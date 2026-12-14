@@ -1,0 +1,21 @@
+digraph G {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.3,ranksep=0.3];
+node [shape=box,style="rounded,filled",fontname="Times New Roman",fontsize=12,color="#2F5597",fillcolor="#EAF2F8"];
+edge [fontname="Times New Roman",fontsize=10,color="#555555"];
+start [label="Начало",shape=oval,fillcolor="#E2F0D9"];
+stop [label="Завершение",shape=oval,fillcolor="#FCE4D6"];
+input [label="Scanner: получить quantity, unitPrice, discountPercent\nточка или запятая в дробной части"];
+valid [label="Данные корректны?\n1 ≤ quantity ≤ 10000\n0 < unitPrice ≤ 5000000\n0 ≤ discountPercent ≤ 30\nцена и скидка конечны",shape=diamond,fillcolor="#FFF2CC"];
+base [label="base = calculateBase(quantity, unitPrice)"];
+discount [label="discounted = applyDiscount(base, discountPercent)"];
+vat [label="vat = calculateVat(discounted, DEFAULT_VAT_RATE)\ntotal = calculateTotal(..., DEFAULT_VAT_RATE)"];
+output [label="Вывести base, discounted, vat и total\nс двумя знаками после точки"];
+error [label="Вывести понятное сообщение об ошибке",fillcolor="#F4CCCC"];
+start -> input -> valid;
+input -> error [label="пустой ввод или неверный формат",style=dashed];
+valid -> base [label="да"];
+valid -> error [label="нет"];
+base -> discount -> vat -> output -> stop;
+error -> stop;
+{rank=sink;stop;}
+}

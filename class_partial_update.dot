@@ -1,0 +1,10 @@
+digraph C {
+graph [rankdir=TB,bgcolor="white",pad=0.2,nodesep=0.3,ranksep=0.5];
+node [shape=record,style=filled,fontname="Times New Roman",fontsize=12,color="#2F5597",fillcolor="#F7FBFF"];
+edge [fontname="Times New Roman",fontsize=10,color="#555555"];
+app [label="{App|+ main(args : String[]) : void\l}",fillcolor="#E7F5E7"];
+calculator [label="{OrderCalculator|+ DEFAULT_VAT_RATE : double = 10.0\l+ MIN_QUANTITY : int = 1\l+ MAX_QUANTITY : int = 10000\l+ MIN_PRICE : double = 0.0 (исключительно)\l+ MAX_PRICE : double = 5000000.0\l+ MIN_DISCOUNT : double = 0.0\l+ MAX_DISCOUNT : double = 30.0\l|+ isValid(quantity, unitPrice, discountPercent) : boolean\l+ calculateBase(quantity, unitPrice) : double\l+ applyDiscount(base, discountPercent) : double\l+ calculateVat(discounted, vatPercent) : double\l+ calculateTotal(quantity, unitPrice, discountPercent, vatPercent) : double\l+ main(args : String[]) : void\l- readNumber(scanner, prompt, errorMessage) : double\l}"];
+test [label="{SelfCheck|+ main(args : String[]) : void\l}",fillcolor="#F4F4F4"];
+app -> calculator [label="запускает",style=dashed,arrowhead=open];
+test -> calculator [label="проверяет",style=dashed,arrowhead=open];
+}
